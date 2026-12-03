@@ -3,36 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Indie Twang and Beyond — Song Submissions</title>
-<meta name="description" content="Submit your song to Indie Twang and Beyond, a Spotify playlist curated by Happy Medium in Nashville, TN. Every song gets a real listen and a reply.">
+<title>Indie Twang &amp; Beyond — Submit a Song</title>
+<meta name="description" content="Submit your song to Indie Twang & Beyond, a Spotify playlist curated by Happy Medium in Nashville, TN.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..900,0..100&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <script>
-  /* ============================================================
-     SETTINGS — the only part you need to edit
-     ============================================================ */
+  /* ===== SETTINGS ===== */
   window.SITE = {
-    // From your playlist's share link:
-    // https://open.spotify.com/playlist/THIS_PART?si=...
     spotifyPlaylistId: "4sffuIrWqpitvPckm5y5F0",
-
-    // From your Tally form's share link:
-    // https://tally.so/r/THIS_PART
     tallyFormId: "dbxVPA",
-
     price: "$5",
-    replyDays: 7,
-
-    instagram: "https://www.instagram.com/legit.smitty/",
-    substack: "https://legitsmitty.substack.com/"
+    replyDays: 7
   };
 </script>
 
 <style>
-  /* Cooper Standard: used if installed, or if you add fonts/CooperStd-Black.woff2 to the repo.
-     Otherwise falls back to a soft-cut Fraunces that looks close to Cooper. */
+  /* Cooper Standard if installed (or added as fonts/CooperStd-Black.woff2), else soft-cut Fraunces */
   @font-face{
     font-family:"Cooper HM";
     src:local("Cooper Std Black"),local("CooperStd-Black"),local("Cooper Black"),local("CooperBlack"),
@@ -42,267 +30,132 @@
   }
   :root{
     --display:"Cooper HM","Fraunces",Georgia,serif;
-    --paper:#ffffff;
-    --paper-deep:#ffffff;
     --ink:#2a2420;
-    --ink-soft:#5b514a;
+    --soft:#6b625b;
     --rust:#b0512b;
     --denim:#46607a;
-    --line:#cfc2ab;
+    --line:#e3ddd3;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html,body{height:100%}
   body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"Newsreader",Georgia,serif;
-    font-size:19px;
-    line-height:1.6;
+    margin:0;background:#fff;color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:1.55;
+    display:flex;flex-direction:column;
   }
-  a{color:var(--rust);text-underline-offset:3px}
-  a:hover{color:var(--ink)}
-  .wrap{max-width:680px;margin:0 auto;padding:0 22px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+  .display{font-family:var(--display);font-variation-settings:"SOFT" 100}
 
-  .mono{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;
-    font-size:12.5px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 22px;text-align:center}
+  .eyebrow{color:var(--rust);margin:0 0 16px}
+  h1{font-weight:800;font-size:clamp(46px,10vw,84px);line-height:.95;letter-spacing:-.02em;margin:0 0 40px}
+  h1 em{font-style:normal;color:var(--denim)}
+
+  .btn{
+    font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:700;
+    font-size:22px;color:#fff;background:var(--ink);
+    border:0;border-radius:999px;padding:16px 46px;cursor:pointer;
+    transition:transform .15s ease, background .15s ease;
   }
+  .btn:hover{background:var(--rust);transform:translateY(-1px)}
+  .btn:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
 
-  /* Header */
-  header{padding:64px 0 28px;border-bottom:1px solid var(--line)}
-  .eyebrow{color:var(--rust);margin:0 0 18px}
-  h1{
-    font-family:var(--display);font-variation-settings:"SOFT" 100;
-    font-weight:800;
-    font-size:clamp(44px,9vw,76px);
-    line-height:.95;
-    letter-spacing:-.02em;
-    margin:0 0 18px;
+  footer{text-align:center;padding:0 22px 28px;color:var(--soft)}
+  footer a{color:var(--soft);text-underline-offset:3px}
+  footer a:hover{color:var(--ink)}
+
+  /* Panel */
+  .scrim{position:fixed;inset:0;background:rgba(42,36,32,.35);opacity:0;pointer-events:none;transition:opacity .2s ease}
+  .panel{
+    position:fixed;left:50%;top:50%;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;
+    transform:translate(-50%,-46%);opacity:0;pointer-events:none;
+    background:#fff;border:1.5px solid var(--ink);padding:34px 32px 30px;
+    transition:opacity .2s ease, transform .2s ease;text-align:left;
   }
-  h1 em{font-style:normal;color:var(--denim);font-weight:600}
-  .tagline{font-size:22px;color:var(--ink-soft);margin:0;font-style:italic}
-
-  /* Ticket */
-  .ticket{
-    margin:34px 0 8px;
-    display:grid;
-    grid-template-columns:auto 1fr;
-    border:1.5px solid var(--ink);
-    background:var(--paper-deep);
-  }
-  .ticket .price{
-    font-family:var(--display);font-variation-settings:"SOFT" 100;
-    font-weight:800;
-    font-size:46px;
-    line-height:1;
-    padding:22px 26px;
-    border-right:1.5px dashed var(--ink);
-    display:flex;align-items:center;
-  }
-  .ticket .terms{padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-  .ticket .terms strong{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:600;font-size:21px}
-  .ticket .terms span{color:var(--ink-soft);font-size:16.5px}
-
-  section{padding:44px 0;border-bottom:1px solid var(--line)}
-  h2{
-    font-family:var(--display);font-variation-settings:"SOFT" 100;
-    font-weight:600;
-    font-size:30px;
-    line-height:1.15;
-    margin:0 0 18px;
-  }
-  .label{color:var(--rust);margin:0 0 10px}
-  p{margin:0 0 16px}
-
-  /* Player */
-  .player iframe{width:100%;height:380px;border:0;border-radius:12px;display:block}
-
-  /* Steps */
-  ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
-  ol.steps li{
-    counter-increment:s;
-    display:grid;grid-template-columns:44px 1fr;gap:6px;
-    padding:12px 0;border-top:1px dotted var(--line);
-  }
-  ol.steps li:first-child{border-top:0}
-  ol.steps li::before{
-    content:counter(s,decimal-leading-zero);
-    font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--rust);padding-top:5px;
-  }
-
-  /* Fit */
-  .fit{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .fit ul{margin:0;padding-left:20px}
-  .fit li{margin-bottom:6px}
-  .fit h3{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
-  .fit .yes h3{color:var(--denim)}
-  .fit .no h3{color:var(--ink-soft)}
-
-  /* Form */
-  .form-box{border:1.5px solid var(--ink);background:#ffffff;padding:10px 18px 6px}
-  .placeholder{
-    border:1.5px dashed var(--rust);
-    padding:22px;
-    font-family:"IBM Plex Mono",monospace;
-    font-size:14px;
-    line-height:1.6;
-    color:var(--ink-soft);
-    background:#ffffff;
-  }
-  .placeholder b{color:var(--rust)}
-
-  .fine{font-size:16px;color:var(--ink-soft)}
-
-  footer{padding:36px 0 56px;color:var(--ink-soft);font-size:16px}
-  footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
-
-  @media (max-width:560px){
-    body{font-size:18px}
-    .fit{grid-template-columns:1fr;gap:18px}
-    .ticket{grid-template-columns:1fr}
-    .ticket .price{border-right:0;border-bottom:1.5px dashed var(--ink);padding:18px 22px}
-  }
+  .open .scrim{opacity:1;pointer-events:auto}
+  .open .panel{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+  .close{position:absolute;top:12px;right:14px;background:none;border:0;font-size:26px;line-height:1;color:var(--soft);cursor:pointer;padding:6px}
+  .close:hover{color:var(--ink)}
+  .panel h2{font-weight:700;font-size:30px;line-height:1.1;margin:0 0 18px}
+  .price{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 18px}
+  .price b{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:800;font-size:40px;line-height:1}
+  .price span{color:var(--soft);font-size:17px}
+  ol{margin:0 0 18px;padding-left:22px}
+  li{margin-bottom:8px}
+  .fine{font-size:16px;color:var(--soft);margin:0 0 24px}
+  .panel .btn{width:100%}
+  @media (prefers-reduced-motion:reduce){.scrim,.panel,.btn{transition:none}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <p class="mono eyebrow">A Spotify playlist by Happy Medium, TN</p>
-    <h1>Indie Twang <em>&amp; Beyond</em></h1>
-    <p class="tagline">A hand-curated playlist of alt-country, slowcore and indie rock for the slow drive home.</p>
-
-    <div class="ticket" aria-label="Submission terms">
-      <div class="price" data-price>$5</div>
-      <div class="terms">
-        <strong>One song, one honest listen.</strong>
-        <span>I listen to every song myself and write back within <span data-days>7</span> days, add or pass.</span>
-      </div>
-    </div>
-  </div>
-</header>
-
 <main>
-  <section>
-    <div class="wrap">
-      <p class="mono label">Give it a spin first</p>
-      <h2>Here's what's on it right now</h2>
-      <p>Take a listen before you send anything. If your song would sit comfortably next to these, you're probably in the right place.</p>
-      <div class="player" id="player"></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <p class="mono label">How it works</p>
-      <h2>No bots, no promises, just me and my headphones</h2>
-      <ol class="steps">
-        <li><div>Fill out the form below and pay the <span data-price>$5</span> submission fee.</div></li>
-        <li><div>I listen to your song all the way through, usually on a walk or a drive, because that's how this playlist is meant to be heard.</div></li>
-        <li><div>Within <span data-days>7</span> days you'll get an email from me. If it fits, it goes on the playlist. If not, I'll tell you why in a sentence or two.</div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <p class="mono label">Before you submit</p>
-      <h2>What usually fits</h2>
-      <div class="fit">
-        <div class="yes">
-          <h3>Probably a good fit</h3>
-          <ul>
-            <li>Alt-country and indie twang</li>
-            <li>Slowcore and sad, slow indie rock</li>
-            <li>Songs that sound like they were written on a porch</li>
-            <li>For fans of MJ Lenderman, Wilco, Mazzy Star and Big Thief</li>
-          </ul>
-        </div>
-        <div class="no">
-          <h3>Definitely not</h3>
-          <ul>
-            <li>Polished mainstream country</li>
-            <li>EDM, hip-hop or pop production</li>
-            <li>Songs that aren't out on Spotify yet</li>
-            <li>AI-generated music</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="submit">
-    <div class="wrap">
-      <p class="mono label">Submit a song</p>
-      <h2>Send it my way</h2>
-      <p class="fine">You're paying for a real listen and a reply, <strong>not</strong> a guaranteed spot. Spotify doesn't allow paid placements, and who would want to be on a playlist like that anyways.</p>
-      <div class="form-box" id="form"></div>
-    </div>
-  </section>
+  <div>
+    <p class="mono eyebrow">A Spotify playlist by Happy Medium, TN</p>
+    <h1 class="display">Indie Twang <em>&amp; Beyond</em></h1>
+    <button class="btn" id="open">Submit a song</button>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div>Curated by Happy Medium in Nashville, Tennessee.</div>
-    <div class="links">
-      <a id="ig" href="#">Instagram</a>
-      <a id="ss" href="#">Substack</a>
-      <a id="sp" href="#">Playlist on Spotify</a>
-    </div>
-  </div>
+  <a id="listen" href="#" target="_blank" rel="noopener">Listen to the playlist</a>
 </footer>
+
+<div id="modal" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+    <button class="close" data-close aria-label="Close">×</button>
+    <p class="mono eyebrow" style="margin-bottom:10px">Submissions</p>
+    <h2 class="display" id="ptitle">Just me and my headphones</h2>
+
+    <div class="price"><b data-price>$5</b><span>per song · one honest listen</span></div>
+
+    <ol>
+      <li>Fill out a short form about your song and pay the <span data-price>$5</span> fee.</li>
+      <li>I listen to it all the way through myself.</li>
+      <li>Within <span data-days>7</span> days you'll get an email from me, add or pass, with a sentence or two on why.</li>
+    </ol>
+
+    <p class="fine">Probably a good fit: alt-country, indie twang, slowcore, sad slow indie rock. Definitely not: polished mainstream country, EDM, AI-generated music, or songs that aren't on Spotify yet.<br><br>You're paying for a real listen and a reply, not a guaranteed spot. Spotify doesn't allow paid placements, and who would want to be on a playlist like that anyways.</p>
+
+    <button class="btn" id="go">Continue to form &amp; payment</button>
+  </div>
+</div>
 
 <script>
 (function(){
   var S = window.SITE || {};
   var clean = function(v){ return String(v||"").trim().replace(/[^A-Za-z0-9]/g,""); };
-  var pid = clean(S.spotifyPlaylistId);
-  var fid = clean(S.tallyFormId);
+  var pid = clean(S.spotifyPlaylistId), fid = clean(S.tallyFormId);
 
   document.querySelectorAll("[data-price]").forEach(function(el){ el.textContent = S.price || "$5"; });
   document.querySelectorAll("[data-days]").forEach(function(el){ el.textContent = S.replyDays || 7; });
 
-  // Spotify player
-  var player = document.getElementById("player");
-  if (pid){
-    var f = document.createElement("iframe");
-    f.src = "https://open.spotify.com/embed/playlist/" + pid + "?utm_source=generator";
-    f.loading = "lazy";
-    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    f.title = "Indie Twang and Beyond on Spotify";
-    player.appendChild(f);
-    document.getElementById("sp").href = "https://open.spotify.com/playlist/" + pid;
-  } else {
-    player.innerHTML = '<div class="placeholder"><b>Playlist player goes here.</b><br>Paste your playlist ID into <b>spotifyPlaylistId</b> in the settings at the top of this file.</div>';
-    document.getElementById("sp").style.display = "none";
-  }
+  var listen = document.getElementById("listen");
+  if (pid) listen.href = "https://open.spotify.com/playlist/" + pid; else listen.style.display = "none";
 
-  // Tally form
-  var form = document.getElementById("form");
+  var modal = document.getElementById("modal"), openBtn = document.getElementById("open");
+  function open(){ document.body.classList.add("open"); modal.setAttribute("aria-hidden","false"); document.getElementById("go").focus(); }
+  function close(){ document.body.classList.remove("open"); modal.setAttribute("aria-hidden","true"); openBtn.focus(); }
+  openBtn.addEventListener("click", open);
+  modal.querySelectorAll("[data-close]").forEach(function(el){ el.addEventListener("click", close); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && document.body.classList.contains("open")) close(); });
+
+  // Tally popup (falls back to opening the form in a new tab)
   if (fid){
-    var t = document.createElement("iframe");
-    t.setAttribute("data-tally-src", "https://tally.so/embed/" + fid + "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1");
-    t.loading = "lazy";
-    t.width = "100%";
-    t.height = "600";
-    t.frameBorder = "0";
-    t.title = "Song submission form";
-    t.style.border = "0";
-    form.appendChild(t);
     var s = document.createElement("script");
-    s.src = "https://tally.so/widgets/embed.js";
-    s.onload = function(){ if (window.Tally) window.Tally.loadEmbeds(); };
+    s.src = "https://tally.so/widgets/embed.js"; s.async = true;
     document.body.appendChild(s);
-  } else {
-    form.style.border = "0"; form.style.padding = "0"; form.style.background = "none";
-    form.innerHTML = '<div class="placeholder"><b>Submission form goes here.</b><br>Paste your Tally form ID into <b>tallyFormId</b> in the settings at the top of this file.</div>';
   }
-
-  if (S.instagram) document.getElementById("ig").href = S.instagram;
-  if (S.substack) document.getElementById("ss").href = S.substack;
+  document.getElementById("go").addEventListener("click", function(){
+    if (!fid) return;
+    if (window.Tally && window.Tally.openPopup){
+      close();
+      window.Tally.openPopup(fid, { width: 560, overlay: true });
+    } else {
+      window.open("https://tally.so/r/" + fid, "_blank", "noopener");
+    }
+  });
 })();
 </script>
 </body>
