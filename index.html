@@ -77,8 +77,8 @@
   .close{position:absolute;top:12px;right:14px;background:none;border:0;font-size:26px;line-height:1;color:var(--soft);cursor:pointer;padding:6px}
   .close:hover{color:var(--ink)}
   .panel h2{font-weight:700;font-size:30px;line-height:1.1;margin:0 0 18px}
-  .price{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 18px}
-  .price b{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:800;font-size:40px;line-height:1}
+  .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 18px}
+  .price b{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:800;font-size:30px;line-height:1.1}
   .price span{color:var(--soft);font-size:17px}
   ol{margin:0 0 18px;padding-left:22px}
   li{margin-bottom:8px}
@@ -128,10 +128,10 @@
     <p class="mono eyebrow" style="margin-bottom:10px">Submissions</p>
     <h2 class="display" id="ptitle">Just me and my headphones.</h2>
 
-    <div class="price"><b data-price>$3</b><span>per song · one honest listen</span></div>
+    <div class="price"><b>Pay what you can</b><span><span data-price>$3</span> suggested · one honest listen</span></div>
 
     <ol>
-      <li>Fill out a short form about your song and pay the <span data-price>$3</span> fee.</li>
+      <li>Fill out a short form about your song and pay what you can (<span data-price>$3</span> suggested).</li>
       <li>I listen to your song all the way through.</li>
       <li>Within <span data-days>7</span> days you'll get an email from me, add or pass, with a sentence or two on why.</li>
     </ol>
