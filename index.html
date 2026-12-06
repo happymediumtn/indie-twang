@@ -90,18 +90,18 @@
   /* Bokeh backdrop */
   .bokeh{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
   .bokeh span{
-    position:absolute;border-radius:50%;filter:blur(18px);opacity:.22;
+    position:absolute;border-radius:50%;filter:blur(10px);opacity:.5;
     animation:drift 26s ease-in-out infinite alternate;
   }
   .bokeh span:nth-child(1){width:220px;height:220px;left:6%;top:12%;background:radial-gradient(circle,#e8b26a 0%,rgba(232,178,106,0) 70%)}
   .bokeh span:nth-child(2){width:140px;height:140px;left:78%;top:8%;background:radial-gradient(circle,#b0512b 0%,rgba(176,81,43,0) 70%);animation-duration:32s}
-  .bokeh span:nth-child(3){width:300px;height:300px;left:70%;top:58%;background:radial-gradient(circle,#46607a 0%,rgba(70,96,122,0) 70%);opacity:.16;animation-duration:38s}
+  .bokeh span:nth-child(3){width:300px;height:300px;left:70%;top:58%;background:radial-gradient(circle,#46607a 0%,rgba(70,96,122,0) 70%);opacity:0.42;animation-duration:38s}
   .bokeh span:nth-child(4){width:110px;height:110px;left:18%;top:70%;background:radial-gradient(circle,#c9a227 0%,rgba(201,162,39,0) 70%);animation-duration:28s}
-  .bokeh span:nth-child(5){width:180px;height:180px;left:42%;top:82%;background:radial-gradient(circle,#e8b26a 0%,rgba(232,178,106,0) 70%);opacity:.18;animation-duration:34s}
+  .bokeh span:nth-child(5){width:180px;height:180px;left:42%;top:82%;background:radial-gradient(circle,#e8b26a 0%,rgba(232,178,106,0) 70%);opacity:0.47;animation-duration:34s}
   .bokeh span:nth-child(6){width:90px;height:90px;left:58%;top:22%;background:radial-gradient(circle,#8a9a6b 0%,rgba(138,154,107,0) 70%);animation-duration:30s}
-  .bokeh span:nth-child(7){width:160px;height:160px;left:88%;top:36%;background:radial-gradient(circle,#e8b26a 0%,rgba(232,178,106,0) 70%);opacity:.16;animation-duration:36s}
-  .bokeh span:nth-child(8){width:120px;height:120px;left:2%;top:44%;background:radial-gradient(circle,#46607a 0%,rgba(70,96,122,0) 70%);opacity:.14;animation-duration:40s}
-  @keyframes drift{from{transform:translate(0,0)}to{transform:translate(24px,-30px)}}
+  .bokeh span:nth-child(7){width:160px;height:160px;left:88%;top:36%;background:radial-gradient(circle,#e8b26a 0%,rgba(232,178,106,0) 70%);opacity:0.42;animation-duration:36s}
+  .bokeh span:nth-child(8){width:120px;height:120px;left:2%;top:44%;background:radial-gradient(circle,#46607a 0%,rgba(70,96,122,0) 70%);opacity:0.36;animation-duration:40s}
+  @keyframes drift{from{transform:translate(0,0) scale(1.15)}to{transform:translate(30px,-38px) scale(1.25)}}
   @media (max-width:560px){.bokeh span{transform:scale(.7)}}
   @media (prefers-reduced-motion:reduce){.bokeh span{animation:none}}
 </style>
