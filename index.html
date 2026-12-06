@@ -14,7 +14,7 @@
   window.SITE = {
     spotifyPlaylistId: "4sffuIrWqpitvPckm5y5F0",
     tallyFormId: "dbxVPA",
-    price: "$3",
+    price: "$5",
     replyDays: 7
   };
 </script>
@@ -128,10 +128,10 @@
     <p class="mono eyebrow" style="margin-bottom:10px">Submissions</p>
     <h2 class="display" id="ptitle">Just me and my headphones.</h2>
 
-    <div class="price"><b>Pay what you can</b><span><span data-price>$3</span> suggested · one honest listen</span></div>
+    <div class="price"><b>Pay what you can</b><span><span data-price>$5</span> suggested · one honest listen</span></div>
 
     <ol>
-      <li>Fill out a short form about your song and pay what you can (<span data-price>$3</span> suggested).</li>
+      <li>Fill out a short form about your song and pay what you can (<span data-price>$5</span> suggested).</li>
       <li>I listen to your song all the way through.</li>
       <li>Within <span data-days>7</span> days you'll get an email from me, add or pass, with a sentence or two on why.</li>
     </ol>
@@ -148,7 +148,7 @@
   var clean = function(v){ return String(v||"").trim().replace(/[^A-Za-z0-9]/g,""); };
   var pid = clean(S.spotifyPlaylistId), fid = clean(S.tallyFormId);
 
-  document.querySelectorAll("[data-price]").forEach(function(el){ el.textContent = S.price || "$3"; });
+  document.querySelectorAll("[data-price]").forEach(function(el){ el.textContent = S.price || "$5"; });
   document.querySelectorAll("[data-days]").forEach(function(el){ el.textContent = S.replyDays || 7; });
 
   var listen = document.getElementById("listen");
