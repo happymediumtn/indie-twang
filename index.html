@@ -171,7 +171,7 @@
     if (!fid) return;
     if (window.Tally && window.Tally.openPopup){
       close();
-      window.Tally.openPopup(fid, { width: 560, overlay: true });
+      window.Tally.openPopup(fid, { layout: "modal", width: 560, overlay: true });
     } else {
       window.open("https://tally.so/r/" + fid, "_blank", "noopener");
     }
