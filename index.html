@@ -7,8 +7,7 @@
 <meta name="description" content="Submit your song to Indie Twang & Beyond, a Spotify playlist curated by Happy Medium in Nashville, TN.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..900,0..100&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <script>
   /* ===== SETTINGS ===== */
   window.SITE = {
@@ -18,128 +17,127 @@
     replyDays: 7
   };
 </script>
-
 <style>
-  /* Cooper Standard if installed (or added as fonts/CooperStd-Black.woff2), else soft-cut Fraunces */
-  @font-face{
-    font-family:"Cooper HM";
-    src:local("Cooper Std Black"),local("CooperStd-Black"),local("Cooper Black"),local("CooperBlack"),
-        url("fonts/CooperStd-Black.woff2") format("woff2");
-    font-weight:400 900;
-    font-display:swap;
-  }
-  :root{
-    --display:"Cooper HM","Fraunces",Georgia,serif;
-    --ink:#2a2420;
-    --soft:#6b625b;
-    --rust:#b0512b;
-    --denim:#46607a;
-    --line:#e3ddd3;
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    margin:0;background:#fff;color:var(--ink);
-    font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:1.55;
-    display:flex;flex-direction:column;
-  }
-  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-  .display{font-family:var(--display);font-variation-settings:"SOFT" 100}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{height:100%}
+body{
+  margin:0;color:#fff;overflow-x:hidden;
+  font-family:Tahoma,"Segoe UI",Verdana,sans-serif;font-size:12px;
+  /* Original rolling-hill wallpaper (CSS only) */
+  background:
+    radial-gradient(ellipse 16% 4% at 18% 9%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 10% 3% at 26% 12%,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 30% 3% at 52% 15%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 18% 5% at 84% 8%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 14% 5% at 72% 36%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 9% 4% at 63% 40%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 22% 3% at 80% 46%,rgba(255,255,255,.8),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 12% 2.5% at 20% 32%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 85% 48% at 38% 100%,#8fd14a 0%,#6cb72e 35%,#4f9a1f 70%,#3f8a1c 99.4%,rgba(63,138,28,0) 100%),
+    radial-gradient(ellipse 70% 30% at 92% 100%,#5ea829 0%,#3f8a1c 99.3%,rgba(63,138,28,0) 100%),
+    linear-gradient(#1452d4 0%,#2f6fe0 30%,#5d9bef 55%,#a9cff6 66%,#cfe4f8 72%);
+  background-attachment:fixed;background-color:#4b8ff0;
+}
+a{color:inherit}
+/* Window chrome */
+.xp{width:100%;max-width:420px;font-size:12px;line-height:1.3;color:#000;
+  border:1px solid #0831d9;border-radius:8px 8px 0 0;background:#0831d9;box-shadow:3px 4px 14px rgba(0,0,0,.35);text-align:left}
+.xp-title{cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;
+  display:flex;align-items:center;gap:6px;height:28px;padding:0 4px 0 8px;color:#fff;font-weight:700;font-size:13px;
+  text-shadow:1px 1px 0 #0f1089;border-radius:7px 7px 0 0;
+  background:linear-gradient(#0997ff,#0053ee 8%,#0050ee 40%,#06f 88%,#06f 93%,#005bff 95%,#003dd7 96%,#003dd7)}
+.xp-title .ico{width:16px;height:16px;flex:none}
+.xp-title .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xp-btns{display:flex;gap:2px}
+.xp-b{width:21px;height:21px;border:1px solid #fff;border-radius:3px;color:#fff;font:700 13px/1 Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none;
+  background:linear-gradient(135deg,#3c8cf8,#1659e1 60%,#1048c7)}
+.xp-b:hover{filter:brightness(1.15)}
+.xp-b.x{background:linear-gradient(135deg,#e8826a,#d9502c 60%,#c03a18)}
+.xp-menu{display:flex;gap:14px;padding:3px 8px;background:#ece9d8;color:#000;border-bottom:1px solid #aca899}
+.xp-status{display:flex;justify-content:space-between;padding:3px 8px;background:#ece9d8;color:#444;border:3px solid #0831d9;border-top:1px solid #aca899}
 
-  main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 22px;text-align:center}
-  .eyebrow{color:var(--rust);margin:0 0 16px}
-  h1{font-weight:800;font-size:clamp(46px,10vw,84px);line-height:.95;letter-spacing:-.02em;margin:0 0 40px}
-  h1 em{font-style:normal;color:var(--denim)}
+/* Taskbar */
+.taskbar{position:fixed;left:0;right:0;bottom:0;height:34px;z-index:100;display:flex;align-items:center;gap:8px;
+  background:linear-gradient(#3168d5,#4993e6 6%,#2157d7 12%,#2663e0 90%,#1941a5);border-top:1px solid #0c59b9}
+.start{height:34px;display:flex;align-items:center;gap:6px;padding:0 18px 0 10px;border:0;cursor:pointer;
+  font:italic 700 18px/1 "Trebuchet MS",Tahoma,sans-serif;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.5);text-decoration:none;
+  border-radius:0 12px 12px 0;background:linear-gradient(#3c9a3c,#59c25a 10%,#3ea83f 50%,#2f8f30 90%,#1f6a20);box-shadow:inset -2px 0 3px rgba(0,0,0,.25)}
+.start:hover{filter:brightness(1.1)}
+.start .dot{width:18px;height:18px;font:normal 15px/18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;text-align:center;flex:none;text-shadow:none}
+.tasks{flex:1;display:flex;gap:4px;min-width:0}
+.task{max-width:180px;flex:0 1 180px;height:26px;display:flex;align-items:center;gap:6px;padding:0 8px;border-radius:3px;cursor:pointer;
+  font:12px Tahoma,sans-serif;color:#fff;border:1px solid rgba(0,0,0,.3);background:linear-gradient(#3c81f3,#2a6ae4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task[aria-pressed="true"]{background:linear-gradient(#1e4fbd,#2459cf);box-shadow:inset 1px 1px 3px rgba(0,0,0,.4)}
+.tray{height:100%;display:flex;align-items:center;padding:0 14px;color:#fff;font-size:12px;
+  background:linear-gradient(#0c96f0,#13a4f2 10%,#0f8be3 90%);border-left:1px solid #0b5fb3;box-shadow:inset 1px 0 1px rgba(255,255,255,.3)}
 
-  .btn{
-    font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:700;
-    font-size:22px;color:#fff;background:var(--ink);
-    border:0;border-radius:999px;padding:16px 46px;cursor:pointer;
-    transition:transform .15s ease, background .15s ease;
-  }
-  .btn:hover{background:var(--rust);transform:translateY(-1px)}
-  .btn:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
-
-  footer{text-align:center;padding:0 22px 28px;color:var(--soft)}
-  footer a{color:var(--soft);text-underline-offset:3px}
-  footer a:hover{color:var(--ink)}
-
-  /* Panel */
-  .scrim{position:fixed;inset:0;background:rgba(42,36,32,.35);opacity:0;pointer-events:none;transition:opacity .2s ease}
-  .panel{
-    position:fixed;left:50%;top:50%;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;
-    transform:translate(-50%,-46%);opacity:0;pointer-events:none;
-    background:#fff;border:1.5px solid var(--ink);padding:34px 32px 30px;
-    transition:opacity .2s ease, transform .2s ease;text-align:left;
-  }
-  .open .scrim{opacity:1;pointer-events:auto}
-  .open .panel{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-  .close{position:absolute;top:12px;right:14px;background:none;border:0;font-size:26px;line-height:1;color:var(--soft);cursor:pointer;padding:6px}
-  .close:hover{color:var(--ink)}
-  .panel h2{font-weight:700;font-size:30px;line-height:1.1;margin:0 0 18px}
-  .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 18px}
-  .price b{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:800;font-size:30px;line-height:1.1}
-  .price span{color:var(--soft);font-size:17px}
-  ol{margin:0 0 18px;padding-left:22px}
-  li{margin-bottom:8px}
-  .fine{font-size:16px;color:var(--soft);margin:0 0 24px}
-  .fine strong{color:var(--ink);font-weight:600}
-  .panel .btn{width:100%}
-  @media (prefers-reduced-motion:reduce){.scrim,.panel,.btn{transition:none}}
-
-  /* Bokeh backdrop */
-  .bokeh{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-  .bokeh span{
-    position:absolute;border-radius:50%;filter:blur(10px);opacity:.5;
-    animation:drift 26s ease-in-out infinite alternate;
-  }
-  .bokeh span:nth-child(1){width:220px;height:220px;left:6%;top:12%;background:radial-gradient(circle,#e8b26a 0%,rgba(232,178,106,0) 70%)}
-  .bokeh span:nth-child(2){width:140px;height:140px;left:78%;top:8%;background:radial-gradient(circle,#b0512b 0%,rgba(176,81,43,0) 70%);animation-duration:32s}
-  .bokeh span:nth-child(3){width:300px;height:300px;left:70%;top:58%;background:radial-gradient(circle,#46607a 0%,rgba(70,96,122,0) 70%);opacity:0.42;animation-duration:38s}
-  .bokeh span:nth-child(4){width:110px;height:110px;left:18%;top:70%;background:radial-gradient(circle,#c9a227 0%,rgba(201,162,39,0) 70%);animation-duration:28s}
-  .bokeh span:nth-child(5){width:180px;height:180px;left:42%;top:82%;background:radial-gradient(circle,#e8b26a 0%,rgba(232,178,106,0) 70%);opacity:0.47;animation-duration:34s}
-  .bokeh span:nth-child(6){width:90px;height:90px;left:58%;top:22%;background:radial-gradient(circle,#8a9a6b 0%,rgba(138,154,107,0) 70%);animation-duration:30s}
-  .bokeh span:nth-child(7){width:160px;height:160px;left:88%;top:36%;background:radial-gradient(circle,#e8b26a 0%,rgba(232,178,106,0) 70%);opacity:0.42;animation-duration:36s}
-  .bokeh span:nth-child(8){width:120px;height:120px;left:2%;top:44%;background:radial-gradient(circle,#46607a 0%,rgba(70,96,122,0) 70%);opacity:0.36;animation-duration:40s}
-  @keyframes drift{from{transform:translate(0,0) scale(1.15)}to{transform:translate(30px,-38px) scale(1.25)}}
-  @media (max-width:560px){.bokeh span{transform:scale(.7)}}
-  @media (prefers-reduced-motion:reduce){.bokeh span{animation:none}}
+/* Page */
+main{min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px 16px 64px}
+.xp{max-width:460px}
+.px{background:#120728;border-left:3px solid #0831d9;border-right:3px solid #0831d9;padding:22px 18px 20px;
+  font:9px/1.9 "Press Start 2P",monospace;color:#e9d5ff;text-align:center}
+.px .by{margin:0 0 14px;font-size:7px;letter-spacing:1px;color:#a99bd0}
+.px h1{margin:0 0 22px;font:400 17px/1.5 "Press Start 2P",monospace;color:#ffd23f;letter-spacing:1px;text-shadow:3px 3px 0 #7a2e00}
+.px h2{margin:0 0 14px;font:400 11px/1.6 "Press Start 2P",monospace;color:#ffd23f;letter-spacing:1px;text-shadow:2px 2px 0 #7a2e00}
+.pbtn{display:block;width:100%;font:10px "Press Start 2P",monospace;color:#120728;background:#ffd23f;border:0;padding:12px 8px;cursor:pointer;
+  box-shadow:inset -3px -3px 0 #b8860b;text-decoration:none}
+.pbtn:hover{filter:brightness(1.08)}
+.pbtn:active{box-shadow:inset 3px 3px 0 #b8860b}
+.pbtn:focus-visible,.plink:focus-visible{outline:2px dashed #ffd23f;outline-offset:3px}
+.blink{animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.plink{display:inline-block;margin-top:16px;font-size:8px;color:#9ad0ec}
+.price{margin:0 0 16px;padding:12px 8px;border:2px dashed #5b2fb8;color:#fff}
+.price b{display:block;font-weight:400;font-size:11px;color:#ffd23f;margin-bottom:4px}
+ol{margin:0 0 16px;padding:0;list-style:none;text-align:left;counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;margin-bottom:10px}
+ol li::before{content:counter(s)".";color:#ffd23f}
+.fit{margin:0 0 18px;text-align:left;font-size:8px;color:#c9b8ef}
+.fit strong{font-weight:400;color:#ffd23f}
+.back{display:inline-block;margin-top:12px;font:7px "Press Start 2P",monospace;color:#a99bd0;background:none;border:0;cursor:pointer;text-decoration:underline}
+[hidden]{display:none!important}
+.xp-status .wide{text-align:right}
+.tray{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
+@media (max-width:420px){.px{font-size:8px}.px h1{font-size:14px}}
 </style>
 </head>
 <body>
-<div class="bokeh" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-
 <main>
-  <div>
-    <p class="mono eyebrow">A Spotify playlist by Happy Medium, TN</p>
-    <h1 class="display">Indie Twang <em>&amp; Beyond</em></h1>
-    <button class="btn" id="open">Submit a song</button>
+  <div class="xp" role="region" aria-label="Indie Twang and Beyond song submissions">
+    <div class="xp-title">
+      <span class="t">Indie Twang &amp; Beyond — Submit a Song</span>
+      <div class="xp-btns" aria-hidden="true"><span class="xp-b">_</span><span class="xp-b">□</span><span class="xp-b x">×</span></div>
+    </div>
+    <div class="px">
+      <section id="home">
+        <p class="by">A SPOTIFY PLAYLIST BY HAPPY MEDIUM, TN</p>
+        <h1>INDIE TWANG<br>&amp; BEYOND</h1>
+        <button class="pbtn" id="open" type="button"><span class="blink">&gt;</span> SUBMIT A SONG</button>
+        <a class="plink" id="listen" href="#" target="_blank" rel="noopener">Listen to the playlist</a>
+      </section>
+      <section id="info" hidden>
+        <h2>JUST ME AND MY HEADPHONES.</h2>
+        <div class="price"><b>PAY WHAT YOU CAN</b><span data-price>$5</span> suggested · one honest listen</div>
+        <ol>
+          <li><span>Fill out a short form about your song and pay what you can (<span data-price>$5</span> suggested).</span></li>
+          <li><span>I listen to your song all the way through.</span></li>
+          <li><span>Within <span data-days>7</span> days you'll get an email from me, add or pass, with a sentence or two on why.</span></li>
+        </ol>
+        <p class="fit"><strong>Probably a good fit:</strong> alt-country, indie twang, indie rock, slowcore, sad slow indie rock. Etc.<br><br><strong>Definitely not:</strong> polished mainstream country, EDM, AI-generated music, or songs that aren't on Spotify yet.</p>
+        <button class="pbtn" id="go" type="button">CONTINUE TO FORM &amp; PAYMENT</button>
+        <button class="back" id="back" type="button">&lt; back</button>
+      </section>
+    </div>
+    <div class="xp-status"><span id="status">Ready</span><span class="wide">Happy Medium, TN</span></div>
   </div>
 </main>
 
-<footer>
-  <a id="listen" href="#" target="_blank" rel="noopener">Listen to the playlist</a>
-</footer>
-
-<div id="modal" aria-hidden="true">
-  <div class="scrim" data-close></div>
-  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle">
-    <button class="close" data-close aria-label="Close">×</button>
-    <p class="mono eyebrow" style="margin-bottom:10px">Submissions</p>
-    <h2 class="display" id="ptitle">Just me and my headphones.</h2>
-
-    <div class="price"><b>Pay what you can</b><span><span data-price>$5</span> suggested · one honest listen</span></div>
-
-    <ol>
-      <li>Fill out a short form about your song and pay what you can (<span data-price>$5</span> suggested).</li>
-      <li>I listen to your song all the way through.</li>
-      <li>Within <span data-days>7</span> days you'll get an email from me, add or pass, with a sentence or two on why.</li>
-    </ol>
-
-    <p class="fine"><strong>Probably a good fit:</strong> alt-country, indie twang, indie rock, slowcore, sad slow indie rock. Etc.<br><strong>Definitely not:</strong> polished mainstream country, EDM, AI-generated music, or songs that aren't on Spotify yet.</p>
-
-    <button class="btn" id="go">Continue to form &amp; payment</button>
-  </div>
+<div class="taskbar" aria-hidden="true">
+  <span class="start"><span class="dot">♪</span>happy medium</span>
+  <div class="tasks"><span class="task" aria-pressed="true">♪ Submit a Song</span></div>
+  <span class="tray" id="clock"></span>
 </div>
 
 <script>
@@ -147,35 +145,25 @@
   var S = window.SITE || {};
   var clean = function(v){ return String(v||"").trim().replace(/[^A-Za-z0-9]/g,""); };
   var pid = clean(S.spotifyPlaylistId), fid = clean(S.tallyFormId);
-
   document.querySelectorAll("[data-price]").forEach(function(el){ el.textContent = S.price || "$5"; });
   document.querySelectorAll("[data-days]").forEach(function(el){ el.textContent = S.replyDays || 7; });
-
   var listen = document.getElementById("listen");
-  if (pid) listen.href = "https://open.spotify.com/playlist/" + pid; else listen.style.display = "none";
+  if (pid) listen.href = "https://open.spotify.com/playlist/" + pid; else listen.hidden = true;
 
-  var modal = document.getElementById("modal"), openBtn = document.getElementById("open");
-  function open(){ document.body.classList.add("open"); modal.setAttribute("aria-hidden","false"); document.getElementById("go").focus(); }
-  function close(){ document.body.classList.remove("open"); modal.setAttribute("aria-hidden","true"); openBtn.focus(); }
-  openBtn.addEventListener("click", open);
-  modal.querySelectorAll("[data-close]").forEach(function(el){ el.addEventListener("click", close); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && document.body.classList.contains("open")) close(); });
+  var home = document.getElementById("home"), info = document.getElementById("info"), status = document.getElementById("status");
+  document.getElementById("open").addEventListener("click", function(){ home.hidden = true; info.hidden = false; status.textContent = "Submissions"; document.getElementById("go").focus(); });
+  document.getElementById("back").addEventListener("click", function(){ info.hidden = true; home.hidden = false; status.textContent = "Ready"; document.getElementById("open").focus(); });
 
-  // Tally popup (falls back to opening the form in a new tab)
-  if (fid){
-    var s = document.createElement("script");
-    s.src = "https://tally.so/widgets/embed.js"; s.async = true;
-    document.body.appendChild(s);
-  }
+  if (fid){ var s = document.createElement("script"); s.src = "https://tally.so/widgets/embed.js"; s.async = true; document.body.appendChild(s); }
   document.getElementById("go").addEventListener("click", function(){
     if (!fid) return;
-    if (window.Tally && window.Tally.openPopup){
-      close();
-      window.Tally.openPopup(fid, { layout: "modal", width: 560, overlay: true });
-    } else {
-      window.open("https://tally.so/r/" + fid, "_blank", "noopener");
-    }
+    if (window.Tally && window.Tally.openPopup){ window.Tally.openPopup(fid, { layout: "modal", width: 560, overlay: true }); }
+    else { window.open("https://tally.so/r/" + fid, "_blank", "noopener"); }
   });
+
+  var clock = document.getElementById("clock");
+  function tick(){ clock.textContent = new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}); }
+  tick(); setInterval(tick, 15000);
 })();
 </script>
 </body>
